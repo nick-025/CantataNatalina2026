@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cantata de Natal Infanto-Juvenil 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --base: #8c1b2a;
+    --ink: #4a1118;
+    --card: #fff8f6;
+    --all-bg: #e6e3e3;  --all-ink: #363232;
+    --low-bg: #cddff6;  --low-ink: #1c3a66;
+    --mid-bg: #fbedae;  --mid-ink: #5a4700;
+    --high-bg: #f6c8c8; --high-ink: #6c1520;
+    --font: "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { margin: 0; background: var(--base); }
+  body {
+    margin: 0; min-height: 100vh;
+    font-family: var(--font);
+    color: var(--ink);
+    background: transparent;
+  }
+
+  /* Background: the classic moving gradient (400% size, sliding position), in red, orange and bright pink */
+  .flow {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 0; pointer-events: none;
+    background: linear-gradient(-45deg, #a3132a 0%, #d92d3c 22%, #c8223a 44%, #f0713a 62%, #ff3d8b 78%, #e0303f 90%, #a3132a 100%);
+    background-size: 400% 400%;
+    animation: gradient 15s ease infinite;
+  }
+  @keyframes gradient {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  header, main { position: relative; z-index: 2; }
+
+  header { padding: 72px 20px 40px; text-align: center; }
+  h1 {
+    margin: 0 auto; max-width: 18ch;
+    font-size: clamp(2.2rem, 6.6vw, 3.4rem);
+    font-weight: 800; line-height: 1.15; letter-spacing: .015em;
+    color: #fff;
+    text-shadow: 0 3px 6px rgba(50, 0, 12, .22);   /* faint, straight-down shadow (no sideways offset) */
+    text-wrap: balance;
+  }
+  .sub { margin: 14px 0 0; color: rgba(255,255,255,.82); font-size: 1.05rem; }
+
+  main { padding: 24px 20px 96px; }
+  ul.songs {
+    list-style: none; margin: 0 auto; padding: 0;
+    width: 100%; max-width: 560px;
+    display: flex; flex-direction: column; gap: 18px;
+  }
+
+  .song { background: var(--card); border-radius: 20px; box-shadow: 0 6px 24px rgba(60,5,15,.22); }
+  .head {
+    all: unset; box-sizing: border-box; cursor: pointer;
+    display: flex; align-items: center; gap: 20px;
+    width: 100%; padding: 16px 22px 16px 16px; border-radius: 20px;
+  }
+  .head:focus-visible { outline: 3px solid #ffd2a8; outline-offset: 3px; }
+  .photo {
+    flex: none; width: 84px; height: 84px; border-radius: 14px;
+    display: grid; place-items: center; font-size: 2rem; color: #fff;
+    background: linear-gradient(135deg, #c8414f, #e0875c);
+    overflow: hidden;
+  }
+  .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .title { flex: 1; font-size: 1.2rem; font-weight: 800; line-height: 1.25; }
+  .chev { flex: none; width: 12px; height: 12px; margin-right: 4px;
+    border-right: 3px solid currentColor; border-bottom: 3px solid currentColor;
+    transform: rotate(45deg); transition: transform .3s ease; opacity: .55; }
+  .song.open .chev { transform: rotate(-135deg); }
+
+  .panel {
+    display: grid; grid-template-rows: 0fr; visibility: hidden;
+    transition: grid-template-rows .35s ease, visibility .35s;
+  }
+  .song.open .panel { grid-template-rows: 1fr; visibility: visible; }
+  .panel > div { overflow: hidden; }
+  .tracks { display: flex; flex-direction: column; gap: 10px; padding: 4px 16px 18px; }
+
+  .track {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px;
+    padding: 14px 16px; border-radius: 12px; border: 0;
+  }
+  .track .name { font-weight: 700; min-width: 8.5rem; }
+  .track audio { flex: 1 1 200px; min-width: 0; height: 40px; }
+  .t-all  { background: var(--all-bg);  color: var(--all-ink); }
+  .t-low  { background: var(--low-bg);  color: var(--low-ink); }
+  .t-mid  { background: var(--mid-bg);  color: var(--mid-ink); }
+  .t-high { background: var(--high-bg); color: var(--high-ink); }
+
+  @media (max-width: 440px) {
+    .photo { width: 68px; height: 68px; }
+    .head { gap: 16px; }
+    .title { font-size: 1.1rem; }
+  }
+</style>
+</head>
+<body>
+<div class="flow" aria-hidden="true"></div>
+
+<header>
+  <h1>Cantata de Natal<br>Infanto-Juvenil 2026</h1>
+</header>
+
+<main>
+  <ul class="songs">
+    <li class="song open">
+      <button class="head" aria-expanded="true">
+        <span class="photo">♪</span>
+        <span class="title">Maria, Tu Sabias?</span>
+        <span class="chev" aria-hidden="true"></span>
+      </button>
+      <div class="panel"><div><div class="tracks">
+        <div class="track t-all"><span class="name">Harmonia completa</span><audio controls preload="none" src="media/Maria, Tu Sabias/harmonia.mp3"></audio></div>
+        <div class="track t-low"><span class="name">Vozes graves</span><audio controls preload="none" src="media/Maria, Tu Sabias/meninos-grave.mp3"></audio></div>
+        <div class="track t-mid"><span class="name">Vozes médias</span><audio controls preload="none" src="media/Maria, Tu Sabias/meninos-agudo.mp3"></audio></div>
+        <div class="track t-high"><span class="name">Vozes agudas</span><audio controls preload="none" src="media/Maria, Tu Sabias/meninas.mp3"></audio></div>
+      </div></div></div>
+    </li>
+  </ul>
+</main>
+
+<script>
+  // Expand / collapse
+  document.querySelectorAll('.song .head').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var li = btn.parentElement;
+      var open = li.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open);
+    });
+  });
+</script>
+</body>
+</html>
