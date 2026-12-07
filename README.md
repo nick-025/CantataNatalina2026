@@ -1,1 +1,2 @@
-"# CantataNatalina2026" 
+# CantataNatalina2026
+Material de ensaio para a cantata infanto-juvenil 2026.
